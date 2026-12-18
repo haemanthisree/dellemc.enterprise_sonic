@@ -92,3 +92,10 @@ class TestSonicFbsPoliciesModule(TestSonicModule):
         self.initialize_config_requests(self.fixture_data['deleted_02']['expected_config_requests'])
         result = self.execute_module(changed=True)
         self.validate_config_requests()
+
+    def test_sonic_fbs_policies_merged_disable_packet_trim_false(self):
+        set_module_args({'config': [{'policy_name': 'policy3', 'sections': [{'class': 'class1', 'qos': {'disable_packet_trim': False}}]}]})
+        self.initialize_facts_get_requests(self.fixture_data['merged_01']['existing_fbs_policies_config'])
+        self.initialize_config_requests([])
+        result = self.execute_module(failed=True)
+        self.assertIn('disable_packet_trim can only be set to true', result['msg'])

@@ -106,6 +106,7 @@ from ansible_collections.dellemc.enterprise_sonic.plugins.module_utils.network.s
 from ansible_collections.dellemc.enterprise_sonic.plugins.module_utils.network.sonic.facts.ssh_server.ssh_server import Ssh_serverFacts
 from ansible_collections.dellemc.enterprise_sonic.plugins.module_utils.network.sonic.facts.ecmp_load_share.ecmp_load_share import Ecmp_load_shareFacts
 from ansible_collections.dellemc.enterprise_sonic.plugins.module_utils.network.sonic.facts.fbs_interfaces.fbs_interfaces import Fbs_interfacesFacts
+from ansible_collections.dellemc.enterprise_sonic.plugins.module_utils.network.sonic.facts.packet_trimming.packet_trimming import Packet_trimmingFacts
 
 FACT_LEGACY_SUBSETS = {}
 FACT_RESOURCE_SUBSETS = dict(
@@ -192,7 +193,8 @@ FACT_RESOURCE_SUBSETS = dict(
     evpn_esi_multihome=Evpn_esi_multihomeFacts,
     ssh_server=Ssh_serverFacts,
     ecmp_load_share=Ecmp_load_shareFacts,
-    fbs_interfaces=Fbs_interfacesFacts
+    fbs_interfaces=Fbs_interfacesFacts,
+    packet_trimming=Packet_trimmingFacts
 )
 
 

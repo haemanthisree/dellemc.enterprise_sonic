@@ -139,6 +139,8 @@ class Fbs_policiesFacts(object):
                                     qos_dict['remark'] = remark_dict
                             if qos.get('queuing') and qos['queuing'].get('config') and qos['queuing']['config'].get('output-queue-index') is not None:
                                 qos_dict['output_queue_index'] = qos['queuing']['config']['output-queue-index']
+                            if qos.get('queuing') and qos['queuing'].get('config') and qos['queuing']['config'].get('disable-packet-trim'):
+                                qos_dict['disable_packet_trim'] = True
                             if qos.get('policer') and qos['policer'].get('config'):
                                 qos_dict['policer'] = qos['policer']['config']
                             if qos_dict:

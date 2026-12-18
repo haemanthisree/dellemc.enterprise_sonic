@@ -137,6 +137,7 @@ options:
       - ssh_server
       - ecmp_load_share
       - fbs_interfaces
+      - packet_trimming
 """
 
 EXAMPLES = """

@@ -40,6 +40,7 @@ class Qos_bufferArgs(object):  # pylint: disable=R0903
                     'options': {
                         'dynamic_threshold': {'type': 'int'},
                         'name': {'required': True, 'type': 'str'},
+                        'packet_discard_action': {'choices': ['drop', 'trim'], 'type': 'str'},
                         'pause_threshold': {'type': 'int'},
                         'pool': {
                             'choices': ['ingress_lossless_pool', 'egress_lossless_pool', 'egress_lossy_pool'],

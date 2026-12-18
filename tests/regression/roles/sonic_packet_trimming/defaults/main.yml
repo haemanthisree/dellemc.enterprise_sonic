@@ -1,0 +1,53 @@
+---
+ansible_connection: httpapi
+
+sonic_packet_trimming_tests:
+  - name: test_case_01
+    description: Initial packet trimming configuration
+    state: merged
+    input:
+      size: 256
+      dscp_value: '10'
+      queue_index: '5'
+
+  - name: test_case_02
+    description: Update packet trimming configuration
+    state: merged
+    input:
+      size: 512
+      dscp_value: from-tc
+      tc_value: 3
+
+  - name: test_case_03
+    description: Replace packet trimming configuration
+    state: replaced
+    input:
+      size: 128
+      dscp_value: '20'
+      queue_index: dynamic
+
+  - name: test_case_04
+    description: Override packet trimming configuration
+    state: overridden
+    input:
+      dscp_value: from-tc
+      tc_value: 5
+      queue_index: '3'
+
+  - name: test_case_05
+    description: Delete specific packet trimming attributes
+    state: deleted
+    input:
+      tc_value: 5
+      queue_index: '3'
+
+  - name: test_case_06
+    description: Merge packet trimming size
+    state: merged
+    input:
+      size: 64
+
+  - name: test_case_07
+    description: Delete all packet trimming configuration
+    state: deleted
+    input:

@@ -20,6 +20,7 @@ sonic_qos_buffer_tests:
           pool: egress_lossless_pool
           size: 75
           dynamic_threshold: -1
+          packet_discard_action: trim
 
   - name: test_case_02
     description: Update QoS buffer configuration
@@ -36,10 +37,12 @@ sonic_qos_buffer_tests:
         - name: profile2
           size: 85
           dynamic_threshold: -1
+          packet_discard_action: drop
         - name: profile3
           pool: egress_lossless_pool
           size: 90
           static_threshold: 30
+          packet_discard_action: trim
 
   - name: test_case_03
     description: Delete QoS buffer profile attributes
@@ -51,6 +54,7 @@ sonic_qos_buffer_tests:
           pause_threshold: 50000
         - name: profile2
           dynamic_threshold: -1
+          packet_discard_action: drop
 
   - name: test_case_04
     description: Delete QoS buffer profiles

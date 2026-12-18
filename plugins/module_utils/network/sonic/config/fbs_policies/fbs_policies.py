@@ -177,6 +177,9 @@ class Fbs_policies(ConfigBase):
             for policy in want:
                 if policy.get('sections'):
                     for section in policy['sections']:
+                        # The device accepts only true; the action is removed with state deleted
+                        if section.get('qos', {}).get('disable_packet_trim') is False and self._module.params['state'] != 'deleted':
+                            self._module.fail_json(msg='disable_packet_trim can only be set to true; use state deleted to remove it')
                         if section.get('forwarding') and section['forwarding'].get('egress_interfaces'):
                             normalize_interface_name(section['forwarding']['egress_interfaces'], self._module, 'intf_name')
 
@@ -403,11 +406,14 @@ class Fbs_policies(ConfigBase):
                     if qos:
                         qos_dict = {}
                         output_queue_index = qos.get('output_queue_index')
+                        disable_packet_trim = qos.get('disable_packet_trim')
                         policer = qos.get('policer')
                         remark = qos.get('remark')
 
                         if output_queue_index is not None:
-                            qos_dict['queuing'] = {'config': {'output-queue-index': output_queue_index}}
+                            qos_dict.setdefault('queuing', {'config': {}})['config']['output-queue-index'] = output_queue_index
+                        if disable_packet_trim:
+                            qos_dict.setdefault('queuing', {'config': {}})['config']['disable-packet-trim'] = True
                         if policer:
                             qos_dict['policer'] = {'config': self.convert_policer_to_str(policer)}
                         if remark:
@@ -598,6 +604,9 @@ class Fbs_policies(ConfigBase):
 
                         if output_queue_index is not None:
                             attr_path = '/sections/section=%s/qos/queuing/config/output-queue-index' % (classifier)
+                            requests.append(self.get_delete_policies_request(policy_name, attr_path))
+                        if qos.get('disable_packet_trim') is not None:
+                            attr_path = '/sections/section=%s/qos/queuing/config/disable-packet-trim' % (classifier)
                             requests.append(self.get_delete_policies_request(policy_name, attr_path))
                         if policer:
                             for item in ('cbs', 'pbs', 'pir', 'cir'):

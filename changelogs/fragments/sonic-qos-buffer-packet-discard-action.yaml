@@ -1,0 +1,5 @@
+---
+minor_changes:
+  - sonic_qos_buffer - Add the packet_discard_action option for buffer profiles to enable packet trimming.
+bugfixes:
+  - sonic_qos_buffer - Include the reserved size, which the device requires, in buffer profile modification requests.

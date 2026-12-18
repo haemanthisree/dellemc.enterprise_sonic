@@ -1,0 +1,3 @@
+---
+minor_changes:
+  - sonic_fbs_policies - Add the disable_packet_trim option for QoS policy sections.

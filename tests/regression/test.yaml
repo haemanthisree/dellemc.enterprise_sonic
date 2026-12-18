@@ -64,6 +64,7 @@
     - sonic_ospfv3_area
     - sonic_ospfv3_interfaces
     - sonic_ospf_area
+    - sonic_packet_trimming
     - sonic_pim_global
     - sonic_pim_interfaces
     - sonic_pms

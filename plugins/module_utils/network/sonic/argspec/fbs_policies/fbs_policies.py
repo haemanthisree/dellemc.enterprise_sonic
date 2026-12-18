@@ -98,6 +98,7 @@ class Fbs_policiesArgs(object):  # pylint: disable=R0903
                         'priority': {'type': 'int'},
                         'qos': {
                             'options': {
+                                'disable_packet_trim': {'type': 'bool'},
                                 'output_queue_index': {'type': 'int'},
                                 'policer': {
                                     'options': {

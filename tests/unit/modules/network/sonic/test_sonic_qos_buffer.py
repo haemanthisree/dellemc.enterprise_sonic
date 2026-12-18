@@ -72,3 +72,17 @@ class TestSonicQosBufferModule(TestSonicModule):
         self.initialize_config_requests(self.fixture_data['deleted_01']['expected_config_requests'])
         result = self.execute_module(changed=True)
         self.validate_config_requests()
+
+    def test_sonic_qos_buffer_merged_04(self):
+        set_module_args(self.fixture_data['merged_04']['module_args'])
+        self.initialize_facts_get_requests(self.fixture_data['merged_04']['existing_qos_buffer_config'])
+        self.initialize_config_requests(self.fixture_data['merged_04']['expected_config_requests'])
+        result = self.execute_module(changed=False)
+        self.validate_config_requests()
+
+    def test_sonic_qos_buffer_merged_05(self):
+        set_module_args(self.fixture_data['merged_05']['module_args'])
+        self.initialize_facts_get_requests(self.fixture_data['merged_05']['existing_qos_buffer_config'])
+        self.initialize_config_requests(self.fixture_data['merged_05']['expected_config_requests'])
+        result = self.execute_module(changed=True)
+        self.validate_config_requests()

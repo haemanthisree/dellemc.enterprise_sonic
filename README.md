@@ -89,6 +89,7 @@ Name | Description
 [**sonic_ospfv3**](https://github.com/ansible-collections/dellemc.enterprise_sonic/blob/main/docs/dellemc.enterprise_sonic.sonic_ospfv3_module.rst)| Configure global OSPFv3 protocol settings on SONiC
 [**sonic_ospfv3_area**](https://github.com/ansible-collections/dellemc.enterprise_sonic/blob/main/docs/dellemc.enterprise_sonic.sonic_ospfv3_area_module.rst)| Configure OSPFv3 area settings on SONiC
 [**sonic_ospfv3_interfaces**](https://github.com/ansible-collections/dellemc.enterprise_sonic/blob/main/docs/dellemc.enterprise_sonic.sonic_ospfv3_interfaces_module.rst)| Configure OSPFv3 interface mode protocol settings on SONiC
+[**sonic_packet_trimming**](https://github.com/ansible-collections/dellemc.enterprise_sonic/blob/main/docs/dellemc.enterprise_sonic.sonic_packet_trimming_module.rst)| Manage global packet trimming configuration on SONiC
 [**sonic_pim_global**](https://github.com/ansible-collections/dellemc.enterprise_sonic/blob/main/docs/dellemc.enterprise_sonic.sonic_pim_global_module.rst)| Manage global PIM configuration
 [**sonic_pim_interfaces**](https://github.com/ansible-collections/dellemc.enterprise_sonic/blob/main/docs/dellemc.enterprise_sonic.sonic_pim_interfaces_module.rst)| Manage interface-specific PIM configurations
 [**sonic_pki**](https://github.com/ansible-collections/dellemc.enterprise_sonic/blob/main/docs/dellemc.enterprise_sonic.sonic_pki_module.rst)| Manages PKI attributes

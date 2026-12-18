@@ -104,6 +104,14 @@ options:
                 description:
                   - Output queue index, range 0-7
                 type: int
+              disable_packet_trim:
+                description:
+                  - Disables packet trimming for the matching traffic, even when it is queued on a queue whose
+                    buffer profile has its packet discard action set to C(trim).
+                  - Only C(true) can be configured; use I(state=deleted) to remove the action.
+                  - The platform must support the packet trimming disable action.
+                type: bool
+                version_added: 4.2.0
               policer:
                 description:
                   - Traffic policing configuration
@@ -287,6 +295,7 @@ EXAMPLES = """
           - class: class1
             qos:
               output_queue_index: 0
+              disable_packet_trim: true
               policer:
                 cbs: 15
                 cir: 20
@@ -352,6 +361,7 @@ EXAMPLES = """
 #   set pcp 0
 #   set dscp 0
 #   set traffic-class 0
+#   set packet-trim disable
 #   police cir 20 cbs 15 pir 24 pbs 21
 #  !
 # !

@@ -34,6 +34,7 @@ merged_01:
           - class: class1
             qos:
               output_queue_index: 0
+              disable_packet_trim: true
               policer:
                 cbs: 15
                 cir: 20
@@ -162,6 +163,7 @@ merged_01:
                       queuing:
                         config:
                           output-queue-index: 0
+                          disable-packet-trim: true
                       remark:
                         config:
                           set-dot1p: 0
@@ -453,6 +455,7 @@ deleted_01:
           - class: class1
             qos:
               output_queue_index: 0
+              disable_packet_trim: true
               policer:
                 cbs: 15
                 cir: 20
@@ -562,6 +565,7 @@ deleted_01:
                         queuing:
                           config:
                             output-queue-index: 0
+                            disable-packet-trim: true
                         remark:
                           config:
                             set-dot1p: 0
@@ -690,6 +694,9 @@ deleted_01:
       method: 'delete'
       data:
     - path: 'data/openconfig-fbs-ext:fbs/policies/policy=policy3/sections/section=class1/qos/queuing/config/output-queue-index'
+      method: 'delete'
+      data:
+    - path: 'data/openconfig-fbs-ext:fbs/policies/policy=policy3/sections/section=class1/qos/queuing/config/disable-packet-trim'
       method: 'delete'
       data:
     - path: 'data/openconfig-fbs-ext:fbs/policies/policy=policy3/sections/section=class1/qos/remark/config/set-dot1p'

@@ -1,0 +1,203 @@
+---
+merged_01:
+  module_args:
+    config:
+      size: 256
+      dscp_value: 10
+      tc_value: 3
+      queue_index: '5'
+  existing_packet_trimming_config: []
+  expected_config_requests:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    method: patch
+    data:
+      sonic-trimming:GLOBAL:
+        size: 256
+        dscp_value: 10
+        tc_value: 3
+        queue_index: 5
+merged_02:
+  module_args:
+    config:
+      size: 256
+      dscp_value: FROM-TC
+      queue_index: dynamic
+    state: merged
+  existing_packet_trimming_config:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    response:
+      code: 200
+      value:
+        sonic-trimming:GLOBAL:
+          size: 256
+          dscp_value: '10'
+          queue_index: '5'
+  expected_config_requests:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    method: patch
+    data:
+      sonic-trimming:GLOBAL:
+        dscp_value: from-tc
+        queue_index: dynamic
+merged_no_change:
+  module_args:
+    config:
+      size: 256
+      dscp_value: '010'
+      tc_value: 3
+      queue_index: '5'
+    state: merged
+  existing_packet_trimming_config:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    response:
+      code: 200
+      value:
+        sonic-trimming:GLOBAL:
+          size: 256
+          dscp_value: '10'
+          tc_value: 3
+          queue_index: '5'
+  expected_config_requests: []
+merged_invalid_dscp:
+  module_args:
+    config:
+      dscp_value: '64'
+  existing_packet_trimming_config: []
+merged_invalid_queue:
+  module_args:
+    config:
+      queue_index: static
+  existing_packet_trimming_config: []
+merged_invalid_tc:
+  module_args:
+    config:
+      tc_value: 256
+  existing_packet_trimming_config: []
+replaced_01:
+  module_args:
+    config:
+      size: 128
+      dscp_value: '10'
+    state: replaced
+  existing_packet_trimming_config:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    response:
+      code: 200
+      value:
+        sonic-trimming:GLOBAL:
+          size: 256
+          dscp_value: '10'
+          queue_index: '5'
+  expected_config_requests:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL/queue_index
+    method: delete
+    data:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    method: patch
+    data:
+      sonic-trimming:GLOBAL:
+        size: 128
+overridden_01:
+  module_args:
+    config:
+      dscp_value: '20'
+    state: overridden
+  existing_packet_trimming_config:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    response:
+      code: 200
+      value:
+        sonic-trimming:GLOBAL:
+          size: 128
+          dscp_value: from-tc
+          tc_value: 3
+          queue_index: dynamic
+  expected_config_requests:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL/size
+    method: delete
+    data:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL/tc_value
+    method: delete
+    data:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL/queue_index
+    method: delete
+    data:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    method: patch
+    data:
+      sonic-trimming:GLOBAL:
+        dscp_value: 20
+overridden_no_change:
+  module_args:
+    config:
+      dscp_value: from-tc
+      tc_value: 3
+    state: overridden
+  existing_packet_trimming_config:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    response:
+      code: 200
+      value:
+        sonic-trimming:GLOBAL:
+          dscp_value: from-tc
+          tc_value: 3
+  expected_config_requests: []
+deleted_01:
+  module_args:
+    config:
+      size: 256
+      queue_index: '7'
+    state: deleted
+  existing_packet_trimming_config:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    response:
+      code: 200
+      value:
+        sonic-trimming:GLOBAL:
+          size: 256
+          dscp_value: '10'
+          queue_index: '5'
+  expected_config_requests:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL/size
+    method: delete
+    data:
+deleted_02:
+  module_args:
+    config:
+      size: 256
+      dscp_value: '10'
+      queue_index: '5'
+    state: deleted
+  existing_packet_trimming_config:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    response:
+      code: 200
+      value:
+        sonic-trimming:GLOBAL:
+          size: 256
+          dscp_value: '10'
+          queue_index: '5'
+  expected_config_requests:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    method: delete
+    data:
+deleted_all:
+  module_args:
+    state: deleted
+  existing_packet_trimming_config:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    response:
+      code: 200
+      value:
+        sonic-trimming:GLOBAL:
+          size: 256
+          tc_value: 3
+  expected_config_requests:
+  - path: data/sonic-trimming:sonic-trimming/SWITCH_TRIMMING/GLOBAL
+    method: delete
+    data:
+deleted_no_change:
+  module_args:
+    state: deleted
+  existing_packet_trimming_config: []
+  expected_config_requests: []

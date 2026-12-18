@@ -1,0 +1,6 @@
+---
+- name: Delete packet trimming configuration
+  sonic_packet_trimming:
+    config:
+    state: deleted
+  failed_when: false

@@ -93,6 +93,15 @@ options:
               - Range 46080-8388608
               - Configurable for ingress lossless pool
             type: int
+          packet_discard_action:
+            description:
+              - Action taken on a packet that cannot be admitted to the shared buffer.
+              - C(trim) enables packet trimming on the queues that use the profile; the trimming
+                parameters are configured with M(dellemc.enterprise_sonic.sonic_packet_trimming).
+              - Packet trimming must be supported by the platform.
+            type: str
+            choices: ['drop', 'trim']
+            version_added: 4.2.0
   state:
     description:
       - The state of the configuration after module completion
@@ -135,6 +144,7 @@ EXAMPLES = """
           pool: egress_lossy_pool
           size: 90
           static_threshold: 30
+          packet_discard_action: trim
     state: merged
 
 # After state:
@@ -145,7 +155,7 @@ EXAMPLES = """
 # buffer pool ingress_lossless_pool shared-headroom-size 3500000
 # buffer profile profile1 ingress_lossless_pool 45 static-threshold 25 pause pause-threshold 55000
 # buffer profile profile2 egress_lossy_pool 85 dynamic-threshold -2
-# buffer profile profile3 egress_lossless_pool 90 static-threshold 30
+# buffer profile profile3 egress_lossless_pool 90 static-threshold 30 packet-discard-action trim
 #
 #
 # Using "deleted" state

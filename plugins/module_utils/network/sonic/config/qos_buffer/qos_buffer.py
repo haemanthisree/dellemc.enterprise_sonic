@@ -252,6 +252,7 @@ class Qos_buffer(ConfigBase):
                 static_threshold = profile.get('static_threshold')
                 dynamic_threshold = profile.get('dynamic_threshold')
                 pause_threshold = profile.get('pause_threshold')
+                packet_discard_action = profile.get('packet_discard_action')
 
                 if not dynamic_threshold and not static_threshold:
                     self._module.fail_json(msg='Either dynamic_threshold or static_threshold is required for a profile.')
@@ -267,6 +268,8 @@ class Qos_buffer(ConfigBase):
                     config_dict['dynamic-threshold'] = dynamic_threshold
                 if pause_threshold:
                     config_dict['pause-threshold'] = str(pause_threshold)
+                if packet_discard_action:
+                    config_dict['packet-discard-action'] = packet_discard_action.upper()
                 if config_dict:
                     buffer_profile_list.append({'name': name, 'config': config_dict})
 
@@ -302,6 +305,7 @@ class Qos_buffer(ConfigBase):
                 static_threshold = profile.get('static_threshold')
                 dynamic_threshold = profile.get('dynamic_threshold')
                 pause_threshold = profile.get('pause_threshold')
+                packet_discard_action = profile.get('packet_discard_action')
 
                 if pool:
                     self._module.fail_json(msg='Mandatory attribute pool cannot be deleted')
@@ -313,7 +317,9 @@ class Qos_buffer(ConfigBase):
                     requests.append(self.get_delete_buffer_profile(name, 'dynamic-threshold'))
                 if pause_threshold:
                     requests.append(self.get_delete_buffer_profile(name, 'pause-threshold'))
-                if not pool and not size and not static_threshold and not dynamic_threshold and not pause_threshold:
+                if packet_discard_action:
+                    requests.append(self.get_delete_buffer_profile(name, 'packet-discard-action'))
+                if not pool and not size and not static_threshold and not dynamic_threshold and not pause_threshold and not packet_discard_action:
                     requests.append(self.get_delete_buffer_profile(name))
 
         return requests
@@ -381,11 +387,13 @@ class Qos_buffer(ConfigBase):
                     pool = profile.get('pool')
                     size = profile.get('size')
                     static_threshold = profile.get('static_threshold')
+                    packet_discard_action = profile.get('packet_discard_action')
                     cfg_dynamic_threshold = cfg_profile.get('dynamic_threshold')
                     cfg_pause_threshold = cfg_profile.get('pause_threshold')
                     cfg_pool = cfg_profile.get('pool')
                     cfg_size = cfg_profile.get('size')
                     cfg_static_threshold = cfg_profile.get('static_threshold')
+                    cfg_packet_discard_action = cfg_profile.get('packet_discard_action')
 
                     if dynamic_threshold and dynamic_threshold != cfg_dynamic_threshold:
                         profile_dict['dynamic_threshold'] = dynamic_threshold
@@ -397,12 +405,16 @@ class Qos_buffer(ConfigBase):
                         profile_dict['size'] = size
                     if static_threshold and static_threshold != cfg_static_threshold:
                         profile_dict['static_threshold'] = static_threshold
+                    if packet_discard_action and packet_discard_action != cfg_packet_discard_action:
+                        profile_dict['packet_discard_action'] = packet_discard_action
                     if profile_dict:
                         # always required for modification
                         if dynamic_threshold:
                             profile_dict['dynamic_threshold'] = dynamic_threshold
                         if static_threshold:
                             profile_dict['static_threshold'] = static_threshold
+                        # the device also requires the reserved size in every profile update
+                        profile_dict['size'] = size if size is not None else cfg_size
                         profile_dict['name'] = name
                         profiles_list.append(profile_dict)
                 if profiles_list:

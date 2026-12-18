@@ -124,6 +124,7 @@ class Qos_bufferFacts(object):
                         static_threshold = config.get('static-threshold')
                         dynamic_threshold = config.get('dynamic-threshold')
                         pause_threshold = config.get('pause-threshold')
+                        packet_discard_action = config.get('packet-discard-action')
 
                         if name:
                             profile_dict['name'] = name
@@ -137,6 +138,8 @@ class Qos_bufferFacts(object):
                             profile_dict['dynamic_threshold'] = dynamic_threshold
                         if pause_threshold:
                             profile_dict['pause_threshold'] = pause_threshold
+                        if packet_discard_action:
+                            profile_dict['packet_discard_action'] = packet_discard_action.split(':')[-1].lower()
                         if profile_dict:
                             buffer_profile_list.append(profile_dict)
                     if buffer_profile_list:
